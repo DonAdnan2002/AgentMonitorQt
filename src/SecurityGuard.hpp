@@ -1,0 +1,47 @@
+#pragma once
+
+#include <QByteArray>
+#include <QHash>
+#include <QRegularExpression>
+#include <QString>
+#include <QVector>
+#include <deque>
+
+struct LoopCheckResult {
+    bool loopDetected = false;
+    int repeatCount = 0;
+};
+
+class SecurityGuard {
+public:
+    SecurityGuard();
+
+    void configure(bool redactSecrets, int loopThreshold, int loopWindowSec, bool blockLoops);
+
+    bool isRedactionEnabled() const { return redactSecrets_; }
+    bool shouldBlockLoops() const { return blockLoops_; }
+
+    QString redactText(const QString& input) const;
+    QByteArray redactBytes(const QByteArray& input) const;
+
+    LoopCheckResult recordAndCheckLoop(const QString& agentId, const QString& model, const QByteArray& reqBody);
+
+private:
+    struct RedactRule {
+        QRegularExpression regex;
+        QString replacement;
+    };
+
+    struct RequestFingerprint {
+        qint64 epochSec = 0;
+        QByteArray hash;
+    };
+
+    bool redactSecrets_ = true;
+    int loopThreshold_ = 4;
+    int loopWindowSec_ = 60;
+    bool blockLoops_ = false;
+
+    QVector<RedactRule> rules_;
+    QHash<QString, std::deque<RequestFingerprint>> history_;
+};

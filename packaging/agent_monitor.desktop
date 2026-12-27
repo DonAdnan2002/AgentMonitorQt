@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=AI Agents Monitor
+GenericName=Local & Cloud AI Agent Monitor
+Comment=Monitor local and cloud AI agents, /proc & GPU resources, and LLM proxy traces in 20 languages
+Exec=/usr/bin/agent_monitor
+Icon=agent_monitor
+Terminal=false
+Categories=Development;System;Monitor;
+Keywords=AI;Agent;LLM;Proxy;Monitor;Cloud;Colab;Qt;
+StartupWMClass=agent_monitor

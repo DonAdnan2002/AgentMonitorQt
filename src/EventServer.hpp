@@ -1,0 +1,44 @@
+#pragma once
+
+#include <QObject>
+#include <QSqlDatabase>
+#include <QTcpServer>
+
+struct RemoteAgentInfo {
+    QString agentId;
+    QString platform;
+    QString host;
+    double cpuPercent = 0.0;
+    double ramMb = 0.0;
+    double gpuVramMb = 0.0;
+    QString status;
+    QString task;
+    qint64 lastSeenEpoch = 0;
+};
+
+class EventServer : public QObject {
+    Q_OBJECT
+public:
+    explicit EventServer(QObject* parent = nullptr);
+    ~EventServer() override;
+
+    void setAuthToken(const QString& token);
+    bool start(quint16 port = 9099, const QString& dbPath = "agents_monitor.db");
+
+signals:
+    void eventReceived(const QString& ts, const QString& agentId,
+                       const QString& eventType, const QString& payload);
+    void heartbeatReceived(const RemoteAgentInfo& info);
+
+private slots:
+    void onNewConnection();
+
+private:
+    QTcpServer server_;
+    QSqlDatabase db_;
+    QString authToken_;
+
+    bool initDatabase(const QString& dbPath);
+    bool isAuthorized(const QByteArray& rawHeaders) const;
+    void handleHttpRequest(QTcpSocket* socket, const QByteArray& rawRequest);
+};

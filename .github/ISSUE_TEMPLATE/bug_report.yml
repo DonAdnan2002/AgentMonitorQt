@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in AgentMonitorQt
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "v1.0.0-beta.1"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS & Desktop Environment
+      placeholder: "Ubuntu 24.04 LTS (GNOME / Wayland or X11)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly and include steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Terminal Output / Logs
+      render: shell
