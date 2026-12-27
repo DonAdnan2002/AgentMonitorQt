@@ -29,6 +29,21 @@
 
 ---
 
+<!-- SCREENSHOTS_START -->
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_dark_en.png" alt="Dark Mode (English — LTR)" width="100%"/><br/><sub><b>Dark Mode (English — LTR)</b></sub></td><td align="center"><img src="../screenshots/dashboard_dark_ar.png" alt="Dark Mode (Arabic — Full RTL)" width="100%"/><br/><sub><b>Dark Mode (Arabic — Full RTL)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_light_history.png" alt="Light Mode & SQLite JSON Inspector" width="100%"/><br/><sub><b>Light Mode & SQLite JSON Inspector</b></sub></td><td align="center"><img src="../screenshots/settings_i18n.png" alt="20-Language Settings & Security Guard" width="100%"/><br/><sub><b>20-Language Settings & Security Guard</b></sub></td>
+  </tr>
+</table>
+
+---
+<!-- SCREENSHOTS_END -->
+
 ## 概要
 
 **AgentMonitorQt** は **C++20 / Qt6** で構築された超軽量（約 20 MB RAM）のネイティブ Linux デスクトップアプリです。ローカル（`/proc`, `Ollama`, `llama.cpp`, `vLLM`）およびクラウド GPU（**Google Colab, Kaggle, RunPod, Vast.ai, VPS**）上の複数 AI エージェントを一元監視・保護します。

@@ -29,6 +29,21 @@
 
 ---
 
+<!-- SCREENSHOTS_START -->
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_dark_en.png" alt="Dark Mode (English — LTR)" width="100%"/><br/><sub><b>Dark Mode (English — LTR)</b></sub></td><td align="center"><img src="../screenshots/dashboard_dark_ar.png" alt="Dark Mode (Arabic — Full RTL)" width="100%"/><br/><sub><b>Dark Mode (Arabic — Full RTL)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_light_history.png" alt="Light Mode & SQLite JSON Inspector" width="100%"/><br/><sub><b>Light Mode & SQLite JSON Inspector</b></sub></td><td align="center"><img src="../screenshots/settings_i18n.png" alt="20-Language Settings & Security Guard" width="100%"/><br/><sub><b>20-Language Settings & Security Guard</b></sub></td>
+  </tr>
+</table>
+
+---
+<!-- SCREENSHOTS_END -->
+
 ## Überblick
 
 **AgentMonitorQt** ist eine extrem leichte (~20 MB RAM) native Linux-Desktop-Anwendung in **C++20 und Qt6** zur gleichzeitigen Überwachung, Absicherung und Analyse lokaler (`/proc`, `Ollama`, `llama.cpp`, `vLLM`) sowie Cloud-KI-Agenten (**Google Colab, Kaggle, RunPod, Vast.ai, VPS**).

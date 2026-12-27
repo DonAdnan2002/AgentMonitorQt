@@ -29,6 +29,21 @@
 
 ---
 
+<!-- SCREENSHOTS_START -->
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_dark_en.png" alt="Dark Mode (English — LTR)" width="100%"/><br/><sub><b>Dark Mode (English — LTR)</b></sub></td><td align="center"><img src="../screenshots/dashboard_dark_ar.png" alt="Dark Mode (Arabic — Full RTL)" width="100%"/><br/><sub><b>Dark Mode (Arabic — Full RTL)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_light_history.png" alt="Light Mode & SQLite JSON Inspector" width="100%"/><br/><sub><b>Light Mode & SQLite JSON Inspector</b></sub></td><td align="center"><img src="../screenshots/settings_i18n.png" alt="20-Language Settings & Security Guard" width="100%"/><br/><sub><b>20-Language Settings & Security Guard</b></sub></td>
+  </tr>
+</table>
+
+---
+<!-- SCREENSHOTS_END -->
+
 ## 项目概述
 
 **AgentMonitorQt** 是一款使用 **C++20 和 Qt6** 打造的超轻量级（约 20 MB 内存、单原生二进制文件）Linux 桌面监控与控制中心，支持同时监控、保护和评估本地（`/proc`、`Ollama`、`llama.cpp`、`vLLM`）及云端 GPU 平台（**Google Colab、Kaggle、RunPod、Vast.ai、VPS**）上的多个 AI 智能体。

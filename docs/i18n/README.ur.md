@@ -29,6 +29,21 @@
 
 ---
 
+<!-- SCREENSHOTS_START -->
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_dark_en.png" alt="Dark Mode (English — LTR)" width="100%"/><br/><sub><b>Dark Mode (English — LTR)</b></sub></td><td align="center"><img src="../screenshots/dashboard_dark_ar.png" alt="Dark Mode (Arabic — Full RTL)" width="100%"/><br/><sub><b>Dark Mode (Arabic — Full RTL)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_light_history.png" alt="Light Mode & SQLite JSON Inspector" width="100%"/><br/><sub><b>Light Mode & SQLite JSON Inspector</b></sub></td><td align="center"><img src="../screenshots/settings_i18n.png" alt="20-Language Settings & Security Guard" width="100%"/><br/><sub><b>20-Language Settings & Security Guard</b></sub></td>
+  </tr>
+</table>
+
+---
+<!-- SCREENSHOTS_END -->
+
 ## جائزہ
 
 **AgentMonitorQt** ایک انتہائی ہلکا (~20 MB ریم) نیٹو لینکس ڈیسک ٹاپ ایپ ہے جو **C++20 اور Qt6** میں تیار کیا گیا ہے تاکہ مقامی (`/proc`, `Ollama`, `llama.cpp`, `vLLM`) اور کلاؤڈ GPU (**Google Colab, Kaggle, RunPod, Vast.ai, VPS**) ایجنٹس کی بیک وقت نگرانی کی جا سکے۔

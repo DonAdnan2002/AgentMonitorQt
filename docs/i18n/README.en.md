@@ -29,6 +29,21 @@
 
 ---
 
+<!-- SCREENSHOTS_START -->
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_dark_en.png" alt="Dark Mode (English — LTR)" width="100%"/><br/><sub><b>Dark Mode (English — LTR)</b></sub></td><td align="center"><img src="../screenshots/dashboard_dark_ar.png" alt="Dark Mode (Arabic — Full RTL)" width="100%"/><br/><sub><b>Dark Mode (Arabic — Full RTL)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="../screenshots/dashboard_light_history.png" alt="Light Mode & SQLite JSON Inspector" width="100%"/><br/><sub><b>Light Mode & SQLite JSON Inspector</b></sub></td><td align="center"><img src="../screenshots/settings_i18n.png" alt="20-Language Settings & Security Guard" width="100%"/><br/><sub><b>20-Language Settings & Security Guard</b></sub></td>
+  </tr>
+</table>
+
+---
+<!-- SCREENSHOTS_END -->
+
 ## Overview
 
 **AgentMonitorQt** is an ultra-lightweight (~20 MB RAM, single native binary) Linux desktop command center engineered in **C++20 and Qt6**. It lets developers and security engineers observe, protect, and benchmark multiple AI agents simultaneously—whether running locally via `/proc` and local inference engines (`Ollama`, `llama.cpp`, `vLLM`) or remotely on cloud GPU platforms (**Google Colab, Kaggle, RunPod, Vast.ai, and Linux VPS**).

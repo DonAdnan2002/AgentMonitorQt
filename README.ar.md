@@ -29,6 +29,21 @@
 
 ---
 
+<!-- SCREENSHOTS_START -->
+## 📸 لقطات الشاشة
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/dashboard_dark_en.png" alt="الوضع الليلي (الإنكليزية — LTR)" width="100%"/><br/><sub><b>الوضع الليلي (الإنكليزية — LTR)</b></sub></td><td align="center"><img src="docs/screenshots/dashboard_dark_ar.png" alt="الوضع الليلي (العربية — RTL كامل)" width="100%"/><br/><sub><b>الوضع الليلي (العربية — RTL كامل)</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/dashboard_light_history.png" alt="الوضع النهاري ومعاين السجل التاريخي (SQLite)" width="100%"/><br/><sub><b>الوضع النهاري ومعاين السجل التاريخي (SQLite)</b></sub></td><td align="center"><img src="docs/screenshots/settings_i18n.png" alt="إعدادات اللغات الـ 20 وحارس الأمان" width="100%"/><br/><sub><b>إعدادات اللغات الـ 20 وحارس الأمان</b></sub></td>
+  </tr>
+</table>
+
+---
+<!-- SCREENSHOTS_END -->
+
 ## نظرة عامة
 
 **AgentMonitorQt** تطبيق سطح مكتب أصلي (Native) فائق الخفة (~20 MB من الذاكرة فقط، وملف تنفيذي واحد) مبني بلغة **C++20 و Qt6**. يمكّن المطورين ومهندسي الأنظمة والأمن السيبراني من مراقبة وتأمين وقياس أداء عدة وكلاء ذكاء اصطناعي في وقت واحد — سواءً كانوا يعملون **محلياً** عبر `/proc` ومحركات التشغيل (`Ollama`، `llama.cpp`، `vLLM`) أو **سحابياً** على منصات GPU مثل (**Google Colab، Kaggle، RunPod، Vast.ai، وأي VPS**).
