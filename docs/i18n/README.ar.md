@@ -1,3 +1,9 @@
+<!-- HERO_BANNER_START -->
+<p align="center">
+  <img src="../screenshots/hero_banner.png" alt="AgentMonitorQt — Local & Cloud AI Agent Command Center" width="100%"/>
+</p>
+<!-- HERO_BANNER_END -->
+
 <div align="center" dir="rtl">
 
 # ⚡ AgentMonitorQt
