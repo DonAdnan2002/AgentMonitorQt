@@ -13,6 +13,7 @@ struct AgentProcess {
     QString cmdline;
     double cpuPercent = 0.0;
     double ramMb = 0.0;
+    int parentPid = 0;
 };
 
 class ProcMonitor {
@@ -33,5 +34,5 @@ private:
 
     static QString readCmdline(int pid);
     static double readRamMb(int pid);
-    static bool readCpuTicks(int pid, QString& outComm, unsigned long long& outTicks);
+    static bool readCpuTicks(int pid, QString& outComm, unsigned long long& outTicks, int* outParentPid = nullptr);
 };

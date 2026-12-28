@@ -34,6 +34,7 @@ void TestProcMonitor::findsChildProcessByCommandLine() {
                 found = true;
                 QVERIFY(proc.ramMb > 0.0);
                 QVERIFY(proc.cmdline.contains("agentmonitor_procmon_test_marker"));
+                QCOMPARE(proc.parentPid, static_cast<int>(QCoreApplication::applicationPid()));
                 break;
             }
         }

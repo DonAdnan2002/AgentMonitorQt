@@ -119,9 +119,10 @@ double ProcMonitor::readRamMb(int pid) {
 #endif
 }
 
-bool ProcMonitor::readCpuTicks(int pid, QString& outComm, unsigned long long& outTicks) {
+bool ProcMonitor::readCpuTicks(int pid, QString& outComm, unsigned long long& outTicks, int* outParentPid) {
 #ifdef Q_OS_WIN
     Q_UNUSED(outComm);
+    Q_UNUSED(outParentPid);
     HANDLE proc = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, static_cast<DWORD>(pid));
     if (!proc) return false;
 
@@ -157,9 +158,11 @@ bool ProcMonitor::readCpuTicks(int pid, QString& outComm, unsigned long long& ou
     std::istringstream iss(line.substr(closeParen + 2));
     std::string token;
     unsigned long long utime = 0, stime = 0;
+    int ppid = 0;
 
     for (int i = 0; i <= 12 && (iss >> token); ++i) {
         try {
+            if (i == 1) ppid = std::stoi(token);
             if (i == 11) utime = std::stoull(token);
             if (i == 12) stime = std::stoull(token);
         } catch (...) {
@@ -167,6 +170,7 @@ bool ProcMonitor::readCpuTicks(int pid, QString& outComm, unsigned long long& ou
         }
     }
     outTicks = utime + stime;
+    if (outParentPid) *outParentPid = ppid;
     return true;
 #endif
 }
@@ -229,7 +233,8 @@ QVector<AgentProcess> ProcMonitor::scan() {
                     comm,
                     cmdline.isEmpty() ? comm : cmdline,
                     cpuPct,
-                    readRamMb(pid)
+                    readRamMb(pid),
+                    static_cast<int>(entry.th32ParentProcessID)
                 });
             } while (Process32NextW(snapshot, &entry));
         }
@@ -261,7 +266,8 @@ QVector<AgentProcess> ProcMonitor::scan() {
         const QString cmdline = readCmdline(pid);
         QString comm;
         unsigned long long ticks = 0;
-        if (!readCpuTicks(pid, comm, ticks)) continue;
+        int ppid = 0;
+        if (!readCpuTicks(pid, comm, ticks, &ppid)) continue;
 
         const QString searchable = (cmdline.isEmpty() ? comm : (comm + " " + cmdline)).toLower();
 
@@ -287,7 +293,8 @@ QVector<AgentProcess> ProcMonitor::scan() {
             comm,
             cmdline.isEmpty() ? comm : cmdline,
             cpuPct,
-            readRamMb(pid)
+            readRamMb(pid),
+            ppid
         });
     }
 #endif
