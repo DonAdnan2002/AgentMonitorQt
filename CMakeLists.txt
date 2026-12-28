@@ -51,6 +51,11 @@ target_link_libraries(agent_monitor PRIVATE
     Qt6::Sql
 )
 
+if(WIN32)
+    target_link_libraries(agent_monitor PRIVATE psapi)
+    set_target_properties(agent_monitor PROPERTIES WIN32_EXECUTABLE TRUE)
+endif()
+
 install(TARGETS agent_monitor
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
@@ -67,8 +72,6 @@ install(FILES cloud_sdk/cloud_agent_reporter.py
     DESTINATION ${CMAKE_INSTALL_DATADIR}/agent_monitor/cloud_sdk
 )
 
-set(CPACK_GENERATOR "DEB")
-set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
 set(CPACK_PACKAGE_NAME "agent-monitor")
 set(CPACK_PACKAGE_VERSION "${PROJECT_VERSION}")
 set(CPACK_PACKAGE_CONTACT "Ali Al-Kazaly (aLi GeNiUs) <contact@thehackers.dev>")
@@ -79,11 +82,17 @@ set(CPACK_PACKAGE_DESCRIPTION
     "Secret Redaction, Loop Guard, Cloud Agent heartbeats (Colab/Kaggle/RunPod), and SQLite/Markdown reporting."
 )
 
-set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
-set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
-set(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
-set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
-set(CPACK_DEBIAN_PACKAGE_DEPENDS "libqt6sql6-sqlite")
+if(WIN32)
+    set(CPACK_GENERATOR "ZIP")
+else()
+    set(CPACK_GENERATOR "DEB")
+    set(CPACK_PACKAGING_INSTALL_PREFIX "/usr")
+    set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
+    set(CPACK_DEBIAN_PACKAGE_SECTION "utils")
+    set(CPACK_DEBIAN_PACKAGE_PRIORITY "optional")
+    set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+    set(CPACK_DEBIAN_PACKAGE_DEPENDS "libqt6sql6-sqlite")
+endif()
 
 include(CPack)
 

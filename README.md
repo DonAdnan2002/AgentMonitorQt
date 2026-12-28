@@ -93,7 +93,7 @@
 
 - **20 Global Languages Built-In (Full RTL/LTR):** Instant language switching from the header bar or Settings with automatic `QApplication` direction and RTL/LTR QSS stylesheet re-polishing across every window, dialog, table, and tray menu.
 - **Dual Modern Themes:** One-click switch between **Obsidian Neon (Dark)** and **Nordic Daylight (Light)** with live `QPainter` RAM sparklines and syntax-highlighted logs.
-- **Zero-Overhead System Telemetry (`/proc` + GPU):** Directly reads Linux `/proc/<pid>/{stat,status,cmdline}` for accurate CPU% and `VmRSS` memory, plus non-blocking `nvidia-smi` GPU VRAM and temperature tracking.
+- **Zero-Overhead System Telemetry (Process + GPU):** Reads Linux `/proc/<pid>/{stat,status,cmdline}` or native Windows APIs (`Toolhelp32`, `GetProcessTimes`, `GetProcessMemoryInfo`, `NtQueryInformationProcess` for command lines) for accurate CPU% and working-set memory, plus non-blocking `nvidia-smi` GPU VRAM and temperature tracking.
 - **Multi-Backend Streaming LLM Proxy (`127.0.0.1:8888`):** Simultaneously routes `ollama`, `llama.cpp`, `openai`, and unlimited custom backends (`vllm`, `xai`, `openrouter`) using `/agent/<id>/<backend>/...` while preserving real-time SSE/NDJSON streaming and measuring `tok/s`.
 - **Built-In Security Guard:** Automatic **Secret Redaction** (`sk-`, `xai-`, `gsk_`, `hf_`, `ghp_`, `AKIA`, `AIza`, `JWT`, `Bearer`) before display or SQLite storage (without altering upstream requests), plus a SHA-256 **Loop Guard** with optional `HTTP 429` blocking.
 - **Cloud Agent Monitoring (`127.0.0.1:9099`):** Track remote agents on Colab, Kaggle, RunPod, and VPS via `POST /heartbeat` and `POST /event` secured by `X-Monitor-Token`, bundled with a zero-dependency Python SDK (`cloud_sdk/cloud_agent_reporter.py`).
@@ -129,6 +129,36 @@ agent_monitor &
 # Uninstall
 sudo apt remove -y agent-monitor
 ```
+
+---
+
+## Build on Windows (Qt 6.8+ / MinGW or MSVC)
+
+The process monitor uses native Windows APIs on Windows builds (no `/proc` required); the rest of the application (proxy, event server, SQLite, GPU telemetry via `nvidia-smi`) is platform-neutral.
+
+### Prerequisites
+
+- CMake 3.20+ and Ninja (or Visual Studio 2022)
+- Qt 6.8 for Windows, 64-bit (MinGW or MSVC). With `aqtinstall`:
+
+```powershell
+pip install aqtinstall
+python -m aqt install-qt windows desktop 6.8.3 win64_mingw -O C:\Qt
+python -m aqt install-tool windows desktop tools_mingw1310 -O C:\Qt
+```
+
+### Build, Test & Run (MinGW 64-bit)
+
+```powershell
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release `
+  -DCMAKE_PREFIX_PATH=C:/Qt/6.8.3/mingw_64 `
+  -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc
+cmake --build build
+ctest --test-dir build --output-on-failure
+.\build\agent_monitor.exe
+```
+
+Make sure both the Qt bin directory (e.g. `C:\Qt\6.8.3\mingw_64\bin`) and your MinGW toolchain bin directory are on `PATH` when launching, or deploy next to the executable with `windeployqt build\agent_monitor.exe`.
 
 ---
 

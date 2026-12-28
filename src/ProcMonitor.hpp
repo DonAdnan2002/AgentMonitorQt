@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QString>
 #include <QStringList>
 #include <QVector>
@@ -26,8 +27,9 @@ private:
     QStringList keywords_;
     QStringList ignoreKeywords_;
     std::unordered_map<int, unsigned long long> prevCpuTicks_;
+    QHash<int, QString> cmdlineCache_;
     std::chrono::steady_clock::time_point lastScanTime_;
-    long clkTck_;
+    long clkTck_ = 100;
 
     static QString readCmdline(int pid);
     static double readRamMb(int pid);
